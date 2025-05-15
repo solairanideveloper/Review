@@ -1,0 +1,78 @@
+<!-- app/views/books/show.html.erb -->
+
+<!-- Book Info Box -->
+<div style="max-width: 800px; margin: 40px auto; background-color: #fefefe; border-radius: 12px; padding: 30px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); border-left: 6px solid #3498db;">
+  <h1 style="font-size: 32px; color: #2c3e50; margin-bottom: 10px;"><%= @book.title %></h1>
+  <p style="margin: 8px 0; font-size: 18px;"><strong>Author:</strong> <%= @book.author %></p>
+  <p style="margin: 8px 0; font-size: 18px;"><strong>Genre:</strong> <%= @book.genre %></p>
+  <p style="margin: 15px 0; font-size: 16px; color: #555;"><strong>Description:</strong> <%= @book.description %></p>
+  <%= link_to '← Back to Books', books_path, style: "display: inline-block; margin-top: 20px; padding: 10px 18px; background-color: #3498db; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;" %>
+</div>
+
+<!-- Reviews Section -->
+<div style="max-width: 800px; margin: 40px auto 0;">
+  <h2 style="margin-bottom: 20px; color: #2c3e50;">📝 Reviews</h2>
+
+  <div id="reviews">
+    <% if @reviews.any? %>
+      <% @reviews.each do |review| %>
+        <div id="review_<%= review.id %>" style="background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+          <p><strong><%= review.user.name %></strong> rated it <strong><%= review.rating %>⭐</strong></p>
+          <p><%= review.comment %></p>
+          <% if current_user == review.user %>
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+              <%= link_to "✏️ Edit", edit_book_review_path(@book, review), class: "btn", style: "padding: 8px 15px; background-color: #2980b9; color: white; border-radius: 6px; text-decoration: none;" %>
+            <%= link_to "🗑️ Delete", book_review_path(@book, review), 
+  data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this review?" }, 
+  style: "padding: 8px 15px; background-color: #e74c3c; color: white; border-radius: 6px; text-decoration: none;" %>
+
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p style="color: #888;">No reviews yet. Be the first to leave one!</p>
+    <% end %>
+  </div>
+
+  <!-- Pagination -->
+  <div style="text-align: center; margin-top: 20px;">
+    <%= paginate @reviews %>
+  </div>
+
+  <!-- Leave a Review Form -->
+  <% if user_signed_in? %>
+    <div style="margin-top: 50px;">
+      <h3 style="color: #2c3e50;">✍️ Leave a Review</h3>
+
+      <%= form_with(model: [@book, Review.new], remote: true, html: { id: 'new_review_form' }) do |form| %> 
+        <% if @book.reviews.new.errors.any? %>
+          <div style="color: red; margin-bottom: 10px;">
+            <strong><%= pluralize(@book.reviews.new.errors.count, "error") %> prevented this review from being saved:</strong>
+            <ul>
+              <% @book.reviews.new.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div style="margin-bottom: 15px;">
+          <%= form.label :rating, style: "font-weight: bold;" %><br>
+          <%= form.select :rating, options_for_select(1..5), { prompt: "Select Rating" }, style: "padding: 8px 12px; width: 120px; border: 1px solid #ccc; border-radius: 6px;" %>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <%= form.label :comment, style: "font-weight: bold;" %><br>
+          <%= form.text_area :comment, rows: 4, style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px;" %>
+        </div>
+
+        <%= form.submit "Post Review", style: "padding: 10px 20px; background-color: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer;" %>
+      <% end %>
+    </div>
+  <% else %>
+    <p style="margin-top: 40px; text-align: center; color: #555;">
+      <em><%= link_to "Sign in", new_user_session_path, style: "color: #3498db; text-decoration: underline;" %> to leave a review.</em>
+    </p>
+  <% end %>
+</div>

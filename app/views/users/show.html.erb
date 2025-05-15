@@ -1,0 +1,29 @@
+<h1 style="text-align: center; font-size: 28px; color: #2c3e50; margin-bottom: 30px;">
+  Welcome, <%= @user.name.presence || "User" %>!
+</h1>
+
+<div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #ddd; border-radius: 12px; padding: 30px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);">
+  
+  <!-- User Info Section -->
+  <section style="margin-bottom: 25px;">
+    <p style="font-size: 18px; margin: 12px 0;">
+      <strong>Name:</strong> <%= @user.name %>
+    </p>
+    <p style="font-size: 18px; margin: 12px 0;">
+      <strong>Email:</strong> <%= @user.email %>
+    </p>
+    <p style="font-size: 18px; margin: 12px 0;">
+      <strong>Bio:</strong> <%= @user.bio.presence || "No bio added yet." %>
+    </p>
+  </section>
+
+  <!-- Action Buttons -->
+  <div style="text-align: center; margin-top: 40px;">
+    <%= link_to 'Edit Profile', edit_user_path(@user), class: 'btn btn-primary', style: "padding: 12px 25px; background-color: #3498db; color: white; border-radius: 6px; text-decoration: none; font-size: 16px;" %>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <%= link_to 'Back to Books', books_path, class: 'btn btn-secondary', style: "padding: 12px 25px; background-color: #2ecc71; color: white; border-radius: 6px; text-decoration: none; font-size: 16px;" %>
+  </div>
+  
+</div>

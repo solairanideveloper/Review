@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "ROR BOOKS" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+
+    <!-- CSS for flash message -->
+    <style>
+      .alert {
+        padding: 12px 20px;
+        border-radius: 6px;
+        margin: 15px auto;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+        z-index: 999;
+        animation: fadeOut 5s forwards;
+        transition: opacity 1s ease-out;
+        border: 2px solid;
+      }
+
+      .alert.notice {
+        background-color: #27ae60;
+        color: white;
+        border-color: #27ae60;
+      }
+
+      @keyframes fadeOut {
+        0% { opacity: 1; }
+        99% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <% flash.each do |key, value| %>
+      <div class="alert <%= key %>">
+        <%= value %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>

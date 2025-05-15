@@ -1,0 +1,31 @@
+<div style="max-width: 800px; margin: 40px auto; background-color: #fefefe; border-radius: 12px; padding: 30px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); border-left: 6px solid #3498db;">
+  <h2 style="font-size: 32px; color: #2c3e50; margin-bottom: 20px; text-align: center;">Create Your Account</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :post }) do |f| %>
+    <div style="margin-bottom: 15px;">
+      <%= f.label :email, style: "font-weight: bold;" %><br>
+      <%= f.email_field :email, autofocus: true, style: "padding: 8px 12px; width: 100%; border: 1px solid #ccc; border-radius: 6px;" %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <%= f.label :password, style: "font-weight: bold;" %><br>
+      <%= f.password_field :password, style: "padding: 8px 12px; width: 100%; border: 1px solid #ccc; border-radius: 6px;" %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <%= f.label :password_confirmation, style: "font-weight: bold;" %><br>
+      <%= f.password_field :password_confirmation, style: "padding: 8px 12px; width: 100%; border: 1px solid #ccc; border-radius: 6px;" %>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <%= f.check_box :terms_and_conditions, style: "margin-right: 10px;" %>
+      <%= f.label :terms_and_conditions, "I agree to the Terms and Conditions", style: "font-weight: normal;" %>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <%= f.submit "Register", style: "padding: 10px 20px; background-color: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer;" %>
+    </div>
+  <% end %>
+
+  <p style="text-align: center; margin-top: 20px;">Already have an account? <%= link_to 'Sign In', new_user_session_path, style: "color: #3498db; text-decoration: none;" %></p>
+</div>

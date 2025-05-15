@@ -1,0 +1,6 @@
+<% if @review.errors.any? %>
+  alert("Failed to submit review:\n<%= j @review.errors.full_messages.join(', ') %>");
+<% else %>
+  $('#reviews').prepend(`<%= j render partial: 'reviews/review', locals: { review: @review } %>`);
+  $('#new_review_form')[0].reset();
+<% end %>
